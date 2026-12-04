@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS proyecto_estudiantes;
+USE proyecto_estudiantes;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(120) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  rol ENUM('admin','usuario') NOT NULL DEFAULT 'usuario'
+);
+
+CREATE TABLE IF NOT EXISTS estudiantes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(120) NOT NULL UNIQUE,
+  carrera VARCHAR(100) NOT NULL,
+  semestre INT NOT NULL
+);

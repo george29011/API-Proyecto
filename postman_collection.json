@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "Proyecto Estudiantes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/auth/registro",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "auth",
+            "registro"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Admin Demo\",\n  \"correo\": \"demo@correo.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login (copia el token a la variable token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/auth/login",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"demo@correo.com\",\n  \"password\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET estudiantes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET estudiante por id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST estudiante",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Pérez\",\n  \"correo\": \"ana@correo.com\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 4\n}"
+        }
+      }
+    },
+    {
+      "name": "POST con errores (400 por campo)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"A\",\n  \"correo\": \"mal\",\n  \"carrera\": \"\",\n  \"semestre\": 30\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT estudiante",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Pérez\",\n  \"correo\": \"ana@correo.com\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 4\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH estudiante",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"semestre\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE estudiante",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes/1",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST sin token (401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{url}}/estudiantes",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "estudiantes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Pérez\",\n  \"correo\": \"ana@correo.com\",\n  \"carrera\": \"Ingeniería de Sistemas\",\n  \"semestre\": 4\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
